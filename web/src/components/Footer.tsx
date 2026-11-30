@@ -17,6 +17,7 @@ export default function Footer() {
     ],
     Legal: [
       { label: "Privacy Policy", href: "/privacy/" },
+      { label: "GRIT App Privacy", href: "/grit/privacy/" },
       { label: "Terms of Use", href: "/terms/" },
     ],
   };
