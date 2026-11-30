@@ -1,5 +1,20 @@
 /* Site-wide settings. Set the NEXT_PUBLIC_ values at build time. */
 
+export type Office = { city: string; street?: string; locality?: string; postalCode?: string };
+
+/** The office's address as lines ("Villa 18, ...", "Vengadamangalam, Chennai 600127"). */
+export function officeLines(office: Office): string[] {
+  if (!office.street) return [];
+  const place = [office.locality, [office.city, office.postalCode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  return [office.street, place];
+}
+
+/** A Google Maps search for the office's full address. */
+export function officeMapUrl(office: Office): string {
+  const q = [...officeLines(office), "Tamil Nadu", "India"].join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
 export const SITE = {
   name: "True North IT Consulting",
   short: "True North",
@@ -10,8 +25,23 @@ export const SITE = {
   whatsapp: "https://wa.me/919566556056",
   linkedin: "https://www.linkedin.com/company/truenorth-it",
   office: "Tirunelveli, Chennai and Coimbatore, Tamil Nadu",
-  /* City names only: no street addresses on the public site. */
-  offices: ["Tirunelveli", "Chennai", "Coimbatore"],
+  /* Each office, with its full address where the team has given one (the
+     Contact page shows it with a directions link; the footer shows cities). */
+  offices: [
+    { city: "Tirunelveli" },
+    {
+      city: "Chennai",
+      street: "Villa 18, Casa Grande Urbano Phase 2",
+      locality: "Vengadamangalam",
+      postalCode: "600127",
+    },
+    {
+      city: "Coimbatore",
+      street: "A407, Parsns Keystone",
+      locality: "GV Residency",
+      postalCode: "641015",
+    },
+  ] as Office[],
   /* The existing contact API (backend/routes/contact.js) on Vercel. It
      allows requests from truenorthitc.com; elsewhere the form falls back to
      a prefilled email so no enquiry is lost. */
